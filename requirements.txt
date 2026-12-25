@@ -1,0 +1,10 @@
+
+streamlit
+langchain
+langchain-core
+langchain-google-genai
+pydantic
+python-dotenv
+scikit-learn
+pandas
+matplotlib
