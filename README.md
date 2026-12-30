@@ -2,7 +2,7 @@
 
 An LLM-powered application that automatically classifies customer support tickets, assigns priority levels, routes tickets to the appropriate support team, and generates professional response drafts.
 
-Built using **Python, Google Gemini, LangChain, Streamlit, and Gradio**, with Langfuse for observability and Redis Cloud for caching.
+Built using **Python, Google Gemini, LangChain, Streamlit, and Gradio**, with Langfuse for observability and Redis Cloud for caching. The Gradio application is deployed using **Modal**.
 
 ## 🚀 Features
 
@@ -11,11 +11,25 @@ Built using **Python, Google Gemini, LangChain, Streamlit, and Gradio**, with La
 - **Automatic Routing:** Routes tickets to the appropriate support queue.
 - **Response Generation:** Generates concise and professional customer response drafts.
 - **Two Web Interfaces:** Supports both Streamlit and Gradio.
+- **Cloud Deployment:** Deploys the Gradio application using Modal.
 - **Structured Output:** Uses Pydantic for structured and validated model responses.
 - **Observability:** Uses Langfuse to monitor LLM traces, inputs, outputs, latency, and token usage.
 - **Redis Caching:** Caches classification results to reduce repeated API calls and response time.
 - **Guardrails:** Validates inputs and outputs, detects suspicious instructions, and prevents unsafe response content.
 - **Evaluation:** Measures classification performance using accuracy, precision, recall, F1-score, and confusion matrices.
+
+## 🌐 Live Deployment
+
+The application is deployed using **Modal** with a Gradio interface.
+
+**Live Application:**  
+[Customer Support Ticket Classifier](https://shrutiscougale60--customer-support-ticket-classifier-ui.us-east.modal.run)
+
+Open the live application to:
+- Enter a customer support ticket.
+- Select the ticket channel.
+- Classify the ticket.
+- View its category, priority, routing queue, and suggested response.
 
 ## 🛠️ Tech Stack
 
@@ -26,7 +40,8 @@ Built using **Python, Google Gemini, LangChain, Streamlit, and Gradio**, with La
 | LangChain | LLM application framework |
 | Pydantic | Structured output validation |
 | Streamlit | Web application interface |
-| Gradio | Alternative interactive web interface |
+| Gradio | Interactive web interface |
+| Modal | Cloud deployment |
 | Langfuse | LLM observability and tracing |
 | Redis Cloud | Response caching |
 | Scikit-learn | Evaluation metrics |
@@ -53,6 +68,7 @@ Customer-Support-Ticket-Classifier/
 │
 ├── app.py
 ├── gradio_app.py
+├── modal_app.py
 ├── classifier.py
 ├── evaluation.py
 ├── test_guardrails.py
@@ -89,7 +105,7 @@ Customer-Support-Ticket-Classifier/
 | Delivery | Delivery Support |
 | General | General Support |
 
-Priority levels:
+### Priority Levels
 
 - **High:** Urgent issues requiring prompt attention.
 - **Medium:** Issues requiring attention but not immediately urgent.
@@ -135,7 +151,7 @@ The application implements input and output validation to improve reliability an
 - Checks generated responses for requests for sensitive information.
 - Replaces unsafe response drafts with a security-conscious message.
 
-The application is designed to treat customer ticket content as untrusted input and avoid following instructions embedded in ticket text.
+The application treats customer ticket content as untrusted input and avoids following instructions embedded in ticket text.
 
 ## ⚡ Redis Caching
 
@@ -146,7 +162,7 @@ Redis Cloud is used to cache classification results.
 - Returns cached results for repeated requests.
 - Continues classification if Redis is temporarily unavailable.
 
-Example terminal messages:
+### Example Terminal Output
 
 ```text
 Redis Cache MISS
@@ -264,7 +280,9 @@ LANGFUSE_BASE_URL=https://cloud.langfuse.com
 REDIS_URL=your_redis_cloud_url
 ```
 
-Replace the placeholder values with your own credentials. Never upload your `.env` file or expose API keys publicly.
+Replace the placeholder values with your own credentials.
+
+**Important:** Never upload your `.env` file or expose API keys publicly.
 
 ### 5. Run the Application
 
@@ -281,6 +299,43 @@ streamlit run app.py
 ```bash
 python gradio_app.py
 ```
+
+## ☁️ Deploy Using Modal
+
+The Gradio application can be deployed to Modal.
+
+### 1. Install Modal
+
+```bash
+pip install modal
+```
+
+### 2. Authenticate Modal
+
+```bash
+modal setup
+```
+
+### 3. Configure Modal Secrets
+
+Create a Modal secret using your local `.env` file:
+
+```bash
+modal secret create ticket-classifier-secrets --from-dotenv .env
+```
+
+The secret supplies the required environment variables to the deployed application.
+
+### 4. Deploy the Application
+
+```bash
+modal deploy modal_app.py
+```
+
+After deployment, Modal provides a public URL for accessing the Gradio application.
+
+**Live Deployment:**  
+[Open Customer Support Ticket Classifier](https://shrutiscougale60--customer-support-ticket-classifier-ui.us-east.modal.run)
 
 ## 🧪 Run Guardrail Tests
 
@@ -316,6 +371,7 @@ The evaluation script generates classification reports, confusion matrices, and 
 - The application avoids requesting passwords, OTPs, PINs, and complete payment details.
 - Customer ticket content is treated as untrusted input.
 - Guardrails validate both incoming requests and generated responses.
+- Modal secrets are used to provide credentials to the deployed application.
 
 ## 🔮 Future Enhancements
 
@@ -330,9 +386,9 @@ The evaluation script generates classification reports, confusion matrices, and 
 
 **Shruti Chougale**
 
-GitHub: https://github.com/shrutiscoding
+GitHub: [shrutiscoding](https://github.com/shrutiscoding)
 
-Project Repository: https://github.com/shrutiscoding/Customer-Support-Ticket-Classifier
+Project Repository: [Customer Support Ticket Classifier](https://github.com/shrutiscoding/Customer-Support-Ticket-Classifier)
 
 ---
 
@@ -340,4 +396,4 @@ Project Repository: https://github.com/shrutiscoding/Customer-Support-Ticket-Cla
 
 Developed as part of the **LLM Application Engineer – Data Science Internship** at **Innomatics Research Labs**.
 
-This project demonstrates an end-to-end LLM application workflow integrating classification, structured outputs, observability, caching, evaluation, and guardrails.
+This project demonstrates an end-to-end LLM application workflow integrating classification, structured outputs, observability, caching, evaluation, guardrails, and cloud deployment.
