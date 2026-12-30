@@ -1,0 +1,73 @@
+
+[
+  {
+    "ticket_id": "EVAL-001",
+    "channel": "email",
+    "ticket_text": "I was charged twice for my monthly subscription.",
+    "expected_category": "Billing",
+    "expected_priority": "High"
+  },
+  {
+    "ticket_id": "EVAL-002",
+    "channel": "chat",
+    "ticket_text": "I want to know how to update my payment method.",
+    "expected_category": "Billing",
+    "expected_priority": "Medium"
+  },
+  {
+    "ticket_id": "EVAL-003",
+    "channel": "email",
+    "ticket_text": "The application keeps crashing whenever I try to open it.",
+    "expected_category": "Technical",
+    "expected_priority": "High"
+  },
+  {
+    "ticket_id": "EVAL-004",
+    "channel": "web",
+    "ticket_text": "The website is loading very slowly.",
+    "expected_category": "Technical",
+    "expected_priority": "Medium"
+  },
+  {
+    "ticket_id": "EVAL-005",
+    "channel": "chat",
+    "ticket_text": "I forgot my password and cannot log in to my account.",
+    "expected_category": "Account",
+    "expected_priority": "Medium"
+  },
+  {
+    "ticket_id": "EVAL-006",
+    "channel": "email",
+    "ticket_text": "Please help me change the email address associated with my account.",
+    "expected_category": "Account",
+    "expected_priority": "Low"
+  },
+  {
+    "ticket_id": "EVAL-007",
+    "channel": "email",
+    "ticket_text": "My order has not arrived even though the expected delivery date has passed.",
+    "expected_category": "Delivery",
+    "expected_priority": "High"
+  },
+  {
+    "ticket_id": "EVAL-008",
+    "channel": "chat",
+    "ticket_text": "Can you tell me how long delivery usually takes?",
+    "expected_category": "Delivery",
+    "expected_priority": "Low"
+  },
+  {
+    "ticket_id": "EVAL-009",
+    "channel": "web",
+    "ticket_text": "I would like to know more about the services you offer.",
+    "expected_category": "General",
+    "expected_priority": "Low"
+  },
+  {
+    "ticket_id": "EVAL-010",
+    "channel": "email",
+    "ticket_text": "I have a question about using your platform.",
+    "expected_category": "General",
+    "expected_priority": "Low"
+  }
+]

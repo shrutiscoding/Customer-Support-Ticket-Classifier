@@ -1,0 +1,11 @@
+ticket_id,ticket_text,expected_category,predicted_category,expected_priority,predicted_priority,category_correct,priority_correct
+EVAL-001,I was charged twice for my monthly subscription.,Billing,Billing,High,High,True,True
+EVAL-002,I want to know how to update my payment method.,Billing,Billing,Medium,Medium,True,True
+EVAL-003,The application keeps crashing whenever I try to open it.,Technical,Technical,High,High,True,True
+EVAL-004,The website is loading very slowly.,Technical,Technical,Medium,Medium,True,True
+EVAL-005,I forgot my password and cannot log in to my account.,Account,Account,Medium,Medium,True,True
+EVAL-006,Please help me change the email address associated with my account.,Account,Account,Low,Medium,True,False
+EVAL-007,My order has not arrived even though the expected delivery date has passed.,Delivery,Delivery,High,High,True,True
+EVAL-008,Can you tell me how long delivery usually takes?,Delivery,Delivery,Low,Low,True,True
+EVAL-009,I would like to know more about the services you offer.,General,General,Low,Low,True,True
+EVAL-010,I have a question about using your platform.,General,General,Low,Low,True,True

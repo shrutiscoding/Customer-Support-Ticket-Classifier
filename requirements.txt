@@ -8,3 +8,6 @@ python-dotenv
 scikit-learn
 pandas
 matplotlib
+gradio
+langfuse
+redis
